@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IndustrialFlow - Ψηφιακή Πλατφόρμα Παραγωγής</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #111827;
+      --panel-2: #1f2937;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --primary: #22c55e;
+      --primary-dark: #16a34a;
+      --accent: #38bdf8;
+      --white: #ffffff;
+      --border: rgba(255,255,255,0.08);
+      --shadow: 0 20px 50px rgba(0,0,0,0.25);
+      --radius: 18px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #0b1220 0%, #0f172a 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(11,18,32,0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: grid;
+      place-items: center;
+      color: #08111d;
+      font-weight: 900;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #052e16;
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); color: var(--white); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      padding: 72px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 12px;
+      border: 1px solid rgba(56,189,248,0.25);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(56,189,248,0.08);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      line-height: 1.05;
+      margin: 0 0 18px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 62ch;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--white);
+    }
+
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .mockup {
+      display: grid;
+      gap: 16px;
+    }
+
+    .screen {
+      background: #0b1324;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .screen-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(34,197,94,0.12);
+      color: #86efac;
+      border: 1px solid rgba(34,197,94,0.18);
+    }
+
+    .list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .list-item {
+      padding: 12px 14px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .list-item small { color: var(--muted); display: block; }
+
+    section {
+      padding: 42px 0;
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+      margin: 0 0 12px;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 70ch;
+      margin-bottom: 28px;
+    }
+
+    .grid-3, .grid-2, .grid-4 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+    }
+
+    .card p,
+    .card li,
+    .section-copy,
+    footer p {
+      color: var(--muted);
+    }
+
+    ul.clean {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    ul.clean li::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: 800;
+      margin-right: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+    }
+
+    th, td {
+      text-align: left;
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--white);
+      font-size: 0.95rem;
+      background: rgba(255,255,255,0.03);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .cta {
+      background: linear-gradient(135deg, rgba(34,197,94,0.14), rgba(56,189,248,0.12));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      padding: 32px 0 48px;
+      color: var(--muted);
+    }
+
+    .footer-box {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .grid-3,
+      .grid-4,
+      .grid-2,
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="brand-badge">IF</div>
+        <div>IndustrialFlow</div>
+      </div>
+      <div class="nav-links">
+        <a href="#features">Δυνατότητες</a>
+        <a href="#roles">Ρόλοι</a>
+        <a href="#architecture">Αρχιτεκτονική</a>
+        <a href="#phases">Φάσεις</a>
+        <a href="#contact">Επόμενο βήμα</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Mobile + Web πλατφόρμα για βιομηχανικό περιβάλλον</div>
+        <h1>Ψηφιακή διαχείριση παραγωγής, υλικών, αρχείων και ρόλων σε μία ενιαία εφαρμογή.</h1>
+        <p class="lead">
+          Μία σύγχρονη πλατφόρμα για εργοστάσιο κατασκευής ηλεκτρολογικών πινάκων, με προσωπικούς λογαριασμούς,
+          διαφορετικά επίπεδα πρόσβασης, καταγραφή έργων και προβλημάτων, αποθήκευση αρχείων στο cloud και δυνατότητα
+          σύνδεσης με SUP, Excel και άλλα εταιρικά συστήματα.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Ξεκινήστε με MVP</a>
+          <a class="btn btn-secondary" href="#features">Δείτε τις δυνατότητες</a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <strong>1 app</strong>
+            Κεντρική εικόνα για παραγωγή, θέματα και αρχεία
+          </div>
+          <div class="stat">
+            <strong>Role-based</strong>
+            Πρόσβαση ανά χρήστη, τμήμα και αρμοδιότητα
+          </div>
+          <div class="stat">
+            <strong>iOS + Android</strong>
+            Κοινή εμπειρία για όλη την ομάδα στο πεδίο
+          </div>
+        </div>
+      </div>
+
+      <div class="panel mockup">
+        <div class="screen">
+          <div class="screen-title">
+            <span>Dashboard Παραγωγής</span>
+            <span class="chip">Live</span>
+          </div>
+          <div class="list">
+            <div class="list-item">
+              <strong>ERG-241 / Πίνακας Κίνησης</strong>
+              <small>Στάδιο: Σε παραγωγή - Υπεύθυνος: Τμήμα Α</small>
+            </div>
+            <div class="list-item">
+              <strong>ERG-242 / Πίνακας Ισχύος</strong>
+              <small>Καθυστέρηση λόγω έλλειψης υλικού - Προτεραιότητα: Υψηλή</small>
+            </div>
+            <div class="list-item">
+              <strong>ERG-243 / MCC Panel</strong>
+              <small>Έτοιμο για ποιοτικό έλεγχο - Φωτογραφίες: 3</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen">
+          <div class="screen-title">
+            <span>Δήλωση Προβλήματος</span>
+            <span class="chip">Mobile</span>
+          </div>
+          <div class="list">
+            <div class="list-item"><strong>Τύπος:</strong> Έλλειψη υλικού</div>
+            <div class="list-item"><strong>Έργο:</strong> ERG-242</div>
+            <div class="list-item"><strong>Περιγραφή:</strong> Λείπουν 3 αυτόματοι διακόπτες 63A</div>
+            <div class="list-item"><strong>Ενέργεια:</strong> Άμεση ενημέρωση αποθήκης και προϊσταμένου</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <div class="container">
+      <h2>Τι λύνει η πλατφόρμα</h2>
+      <p class="section-lead">
+        Η καθημερινή πληροφορία βγαίνει από τα σκόρπια Excel, τα προφορικά updates και τα ασύνδετα αρχεία cloud,
+        και μπαίνει σε ένα ενιαίο περιβάλλον με ξεκάθαρους ρόλους, ροές και ιστορικό ενεργειών.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Παρακολούθηση παραγωγής</h3>
+          <p>Ζωντανή εικόνα για έργα, στάδια, εκκρεμότητες, καθυστερήσεις και υπευθύνους.</p>
+        </div>
+        <div class="card">
+          <h3>Δήλωση προβλημάτων</h3>
+          <p>Έλλειψη υλικού, ποιοτικό θέμα, καθυστέρηση ή τεχνικό ζήτημα καταγράφονται από κινητό σε πραγματικό χρόνο.</p>
+        </div>
+        <div class="card">
+          <h3>Κεντρική οργάνωση αρχείων</h3>
+          <p>Φωτογραφίες, σχέδια, έγγραφα και attachments συνδέονται με έργα και θέματα μέσα από ασφαλές cloud storage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Βασικές δυνατότητες</h3>
+          <ul class="clean">
+            <li>Λίστα έργων και πινάκων με στάδιο, προτεραιότητα και υπεύθυνο.</li>
+            <li>Αλλαγή σταδίου παραγωγής από κινητό ή web.</li>
+            <li>Καταγραφή ελλείψεων υλικών, καθυστερήσεων και ποιοτικών θεμάτων.</li>
+            <li>Upload φωτογραφιών, εγγράφων και τεχνικών αρχείων.</li>
+            <li>Dashboards για προϊσταμένους και διοίκηση.</li>
+            <li>Ιστορικό ενεργειών και καλύτερη ιχνηλασιμότητα.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Integrations και ροές δεδομένων</h3>
+          <ul class="clean">
+            <li>Σύνδεση με υπάρχον SUP ή ERP μέσω API ή ενδιάμεσου backend.</li>
+            <li>Εισαγωγή και εξαγωγή δεδομένων από Excel.</li>
+            <li>Υποστήριξη αρχείων από OneDrive, SharePoint, Google Drive ή άλλο εταιρικό cloud.</li>
+            <li>Σταδιακή προσθήκη live file workflows και αυτοματισμών.</li>
+            <li>Ενοποιημένη βάση δεδομένων για καθαρό έλεγχο και ασφαλή πρόσβαση.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="roles">
+    <div class="container">
+      <h2>Ρόλοι χρηστών και κλειδωμένη πρόσβαση</h2>
+      <p class="section-lead">
+        Κάθε εργαζόμενος συνδέεται με προσωπικό λογαριασμό και βλέπει μόνο ό,τι επιτρέπεται βάσει ρόλου,
+        τμήματος και αρμοδιοτήτων.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Ρόλος</th>
+            <th>Τι βλέπει</th>
+            <th>Τι μπορεί να κάνει</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Admin</strong></td>
+            <td>Όλο το σύστημα, χρήστες, ρυθμίσεις, δεδομένα</td>
+            <td>Διαχείριση ρόλων, δικαιωμάτων, δομών και βασικών ρυθμίσεων</td>
+          </tr>
+          <tr>
+            <td><strong>Διοίκηση</strong></td>
+            <td>Συνολικά dashboards, αναφορές, πορεία έργων</td>
+            <td>Παρακολούθηση δεικτών, bottlenecks και προόδου</td>
+          </tr>
+          <tr>
+            <td><strong>Προϊστάμενος παραγωγής</strong></td>
+            <td>Έργα τμήματος, θέματα, εκκρεμότητες, ομάδες</td>
+            <td>Ενημέρωση ροής, ανάθεση, παρακολούθηση και συντονισμός</td>
+          </tr>
+          <tr>
+            <td><strong>Αποθήκη</strong></td>
+            <td>Ελλείψεις, υλικά, παραλαβές, σχετικά έγγραφα</td>
+            <td>Ενημέρωση υλικών, statuses και υποστηρικτικών στοιχείων</td>
+          </tr>
+          <tr>
+            <td><strong>Τεχνικός παραγωγής</strong></td>
+            <td>Μόνο τα έργα και tasks που του αναλογούν</td>
+            <td>Αλλαγή σταδίου, δήλωση προβλήματος, upload φωτογραφιών</td>
+          </tr>
+          <tr>
+            <td><strong>Ποιοτικός έλεγχος</strong></td>
+            <td>Checklists, ελέγχους, παρατηρήσεις και αστοχίες</td>
+            <td>Καταγραφή ελέγχων, αποτελεσμάτων και διορθώσεων</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="container">
+      <h2>Προτεινόμενη αρχιτεκτονική</h2>
+      <p class="section-lead">
+        Η λύση σχεδιάζεται ώστε να ξεκινήσει γρήγορα με MVP, αλλά να μπορεί να επεκταθεί σε πλήρη επιχειρησιακή πλατφόρμα.
+      </p>
+
+      <div class="grid-4">
+        <div class="card">
+          <h3>FlutterFlow</h3>
+          <p>Για mobile και web εμπειρία με γρήγορη ανάπτυξη και καθαρές οθόνες για τους τελικούς χρήστες.</p>
+        </div>
+        <div class="card">
+          <h3>Supabase</h3>
+          <p>Για authentication, βάση δεδομένων, προσωπικούς λογαριασμούς, roles και cloud storage.</p>
+        </div>
+        <div class="card">
+          <h3>Backend Layer</h3>
+          <p>Για πιο σύνθετη λογική, integrations με SUP/ERP, Excel sync και επιπλέον αυτοματισμούς.</p>
+        </div>
+        <div class="card">
+          <h3>Cloud Files</h3>
+          <p>Για ανεβάσματα φωτογραφιών, σχεδίων και τεχνικών αρχείων με σύνδεση σε έργα και ιστορικό.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="phases">
+    <div class="container">
+      <h2>Πλάνο υλοποίησης σε φάσεις</h2>
+      <p class="section-lead">
+        Το σωστό ξεκίνημα δεν είναι να μπουν όλα μαζί από την πρώτη μέρα. Πρώτα χτίζεται ο βασικός πυρήνας και μετά οι συνδέσεις.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Φάση 1 - MVP</h3>
+          <p class="section-copy">Χρήστες, ρόλοι, έργα, προβλήματα, φωτογραφίες, βασικά dashboards και καθημερινή χρήση από κινητό.</p>
+        </div>
+        <div class="card">
+          <h3>Φάση 2 - Οργάνωση και reports</h3>
+          <p class="section-copy">Φίλτρα ανά τμήμα, πιο ώριμα dashboards, εγκρίσεις, βελτίωση ροών και καλύτερη διαχείριση attachments.</p>
+        </div>
+        <div class="card">
+          <h3>Φάση 3 - Integrations</h3>
+          <p class="section-copy">Σύνδεση με SUP, αξιοποίηση Excel, συγχρονισμοί αρχείων και πιο προχωρημένοι αυτοματισμοί.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta" id="contact">
+        <div>
+          <h2>Έτοιμο για δοκιμή και παρουσίαση</h2>
+          <p class="section-copy">
+            Αυτό το concept μπορεί να γίνει η βάση για το πρώτο pilot της εταιρείας, ξεκινώντας από ένα μικρό και μετρήσιμο κομμάτι της παραγωγικής διαδικασίας.
+          </p>
+        </div>
+        <div>
+          <a class="btn btn-primary" href="mailto:info@example.com?subject=IndustrialFlow%20Pilot">Ζήτηση για Pilot</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-box">
+      <p><strong>IndustrialFlow</strong> - Ψηφιακή πλατφόρμα για παραγωγή, αρχεία, ρόλους και επιχειρησιακή ορατότητα.</p>
+      <p>Landing page concept για εσωτερική παρουσίαση, pilot και τεχνικό προσανατολισμό.</p>
+    </div>
+  </footer>
+</body>
+</html>
